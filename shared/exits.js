@@ -36,6 +36,11 @@
         "countdown"
       ),
 
+    glassCountdown:
+      document.getElementById(
+        "glassCountdown"
+      ),
+
     exitNumber:
       document.getElementById(
         "exitNumber"
@@ -87,6 +92,11 @@
 
     elements.countdown.textContent =
       "11:00";
+
+    if (elements.glassCountdown) {
+      elements.glassCountdown.textContent =
+        "11:00";
+    }
   }
 
   function setError(message) {
@@ -121,9 +131,17 @@
     const seconds =
       totalSeconds % 60;
 
-    elements.countdown.textContent =
+    const countdownText =
       `${String(minutes).padStart(2,"0")}:` +
       `${String(seconds).padStart(2,"0")}`;
+
+    elements.countdown.textContent =
+      countdownText;
+
+    if (elements.glassCountdown) {
+      elements.glassCountdown.textContent =
+        countdownText;
+    }
 
     if (remaining <= 0) {
       clearCargo(

@@ -380,3 +380,106 @@ body.cargo-error #errorState{
     width:100vw;
   }
 }
+
+/* TANDIME GLASS COUNTDOWN */
+#glassCountdown{
+  position:relative;
+  z-index:6;
+
+  color:#ffe0a0;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(54px,10vw,170px);
+
+  font-weight:700;
+  line-height:1;
+
+  letter-spacing:.04em;
+
+  font-variant-numeric:
+    tabular-nums;
+
+  text-shadow:
+    0 4px 0 rgba(0,0,0,.92),
+    0 0 12px rgba(255,224,160,.86),
+    0 0 34px rgba(217,170,85,.64),
+    0 0 70px rgba(217,170,85,.28);
+
+  filter:
+    drop-shadow(
+      0 18px 18px
+      rgba(0,0,0,.58)
+    );
+
+  transition:
+    opacity .35s ease,
+    transform .35s ease;
+}
+
+#glassCountdown::after{
+  content:"";
+
+  position:absolute;
+  left:10%;
+  right:10%;
+  bottom:-18%;
+
+  height:10%;
+
+  border-radius:50%;
+
+  background:
+    rgba(217,170,85,.38);
+
+  filter:
+    blur(18px);
+
+  opacity:.68;
+}
+
+body.cargo-active
+#waitingState{
+  opacity:1;
+}
+
+body.cargo-active
+#glassCountdown{
+  opacity:.28;
+
+  transform:
+    translateY(185%)
+    scale(.35);
+}
+
+body:not(.cargo-active)
+#glassCountdown{
+  animation:
+    tandimeCountdownBreath
+    2.2s ease-in-out
+    infinite alternate;
+}
+
+@keyframes tandimeCountdownBreath{
+  from{
+    filter:
+      brightness(.82)
+      drop-shadow(
+        0 18px 18px
+        rgba(0,0,0,.58)
+      );
+  }
+
+  to{
+    filter:
+      brightness(1.28)
+      drop-shadow(
+        0 18px 28px
+        rgba(217,170,85,.48)
+      );
+  }
+}
