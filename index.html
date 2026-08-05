@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+>
+
+<title>TANDIME — 11 EXITS</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  min-height:100%;
+  margin:0;
+  background:#000;
+  color:#d9aa55;
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+}
+
+body{
+  display:grid;
+  place-items:center;
+}
+
+main{
+  width:min(1100px,92vw);
+  padding:54px 0;
+}
+
+h1{
+  margin:0 0 14px;
+
+  color:#ffe0a0;
+
+  text-align:center;
+  letter-spacing:.18em;
+
+  text-shadow:
+    0 0 18px
+    rgba(217,170,85,.32);
+}
+
+p{
+  margin:0;
+  color:#765425;
+  text-align:center;
+  letter-spacing:.08em;
+}
+
+nav{
+  display:grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(170px,1fr)
+    );
+
+  gap:17px;
+  margin-top:42px;
+}
+
+a{
+  min-height:110px;
+
+  display:grid;
+  place-items:center;
+
+  border:
+    1px solid #7d5723;
+
+  border-radius:15px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(66,40,15,.72),
+      rgba(3,3,3,.98)
+    );
+
+  color:#d9aa55;
+
+  text-decoration:none;
+  letter-spacing:.13em;
+
+  box-shadow:
+    inset 0 0 26px #000,
+    0 0 14px rgba(217,170,85,.08);
+
+  transition:
+    border-color .2s ease,
+    color .2s ease,
+    transform .2s ease;
+}
+
+a:hover{
+  color:#ffe0a0;
+  border-color:#d9aa55;
+  transform:translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+<main>
+  <h1>TANDIME — 11 EXITS</h1>
+
+  <p>
+    Eleven temporary public openings
+    connected to the living tunnel.
+  </p>
+
+  <nav>
+    <a href="./exits/exit-01/">EXIT 01</a>
+    <a href="./exits/exit-02/">EXIT 02</a>
+    <a href="./exits/exit-03/">EXIT 03</a>
+    <a href="./exits/exit-04/">EXIT 04</a>
+    <a href="./exits/exit-05/">EXIT 05</a>
+    <a href="./exits/exit-06/">EXIT 06</a>
+    <a href="./exits/exit-07/">EXIT 07</a>
+    <a href="./exits/exit-08/">EXIT 08</a>
+    <a href="./exits/exit-09/">EXIT 09</a>
+    <a href="./exits/exit-10/">EXIT 10</a>
+    <a href="./exits/exit-11/">EXIT 11</a>
+  </nav>
+</main>
+</body>
+</html>

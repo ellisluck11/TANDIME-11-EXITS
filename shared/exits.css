@@ -1,0 +1,382 @@
+:root{
+  --gold:#d9aa55;
+  --gold-light:#ffe0a0;
+  --black:#020202;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  background:#000;
+}
+
+body{
+  color:var(--gold-light);
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+}
+
+#exitWorld{
+  position:fixed;
+  inset:0;
+
+  display:grid;
+  place-items:center;
+
+  overflow:hidden;
+  background:#000;
+}
+
+#exitArtwork{
+  position:relative;
+
+  width:min(
+    100vw,
+    calc(100vh * 16 / 9)
+  );
+
+  aspect-ratio:16 / 9;
+
+  overflow:hidden;
+
+  background:
+    url("../assets/tandime-exit.png")
+    center / contain
+    no-repeat;
+}
+
+/*
+  This is the live data surface.
+
+  It sits over the large transparent
+  glass already present in the image.
+*/
+#glassDisplay{
+  position:absolute;
+
+  left:11.2%;
+  top:20.3%;
+
+  width:77.6%;
+  height:61.6%;
+
+  overflow:hidden;
+
+  border-radius:1.4% / 2.2%;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.035),
+      rgba(255,255,255,.005) 36%,
+      rgba(0,0,0,.10)
+    );
+
+  box-shadow:
+    inset 0 0 28px rgba(255,255,255,.035),
+    inset 0 0 80px rgba(0,0,0,.12);
+
+  isolation:isolate;
+}
+
+#glassDisplay::after{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  z-index:20;
+  pointer-events:none;
+
+  background:
+    linear-gradient(
+      116deg,
+      transparent 0 20%,
+      rgba(255,255,255,.035) 27%,
+      transparent 35% 65%,
+      rgba(255,255,255,.018) 72%,
+      transparent 80%
+    );
+}
+
+#cargoSurface{
+  position:absolute;
+  inset:0;
+
+  z-index:10;
+
+  display:grid;
+  place-items:center;
+
+  overflow:hidden;
+
+  opacity:0;
+
+  transition:
+    opacity .45s ease;
+}
+
+body.cargo-active #cargoSurface{
+  opacity:1;
+}
+
+#cargoSurface img,
+#cargoSurface video{
+  display:block;
+
+  width:100%;
+  height:100%;
+
+  object-fit:contain;
+
+  background:transparent;
+}
+
+#cargoSurface iframe{
+  width:100%;
+  height:100%;
+
+  border:0;
+  background:transparent;
+}
+
+#cargoSurface audio{
+  width:min(76%,700px);
+}
+
+#cargoSurface pre{
+  width:100%;
+  height:100%;
+
+  margin:0;
+  padding:4%;
+
+  overflow:auto;
+
+  color:#f6dfb1;
+
+  background:
+    rgba(0,0,0,.50);
+
+  font:
+    clamp(11px,1vw,19px)/1.55
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+#cargoSurface object{
+  width:100%;
+  height:100%;
+}
+
+#waitingState{
+  position:absolute;
+  inset:0;
+
+  z-index:5;
+
+  display:grid;
+  place-items:center;
+
+  opacity:1;
+
+  transition:
+    opacity .35s ease;
+
+  pointer-events:none;
+}
+
+body.cargo-active #waitingState{
+  opacity:0;
+}
+
+#waitingOrb{
+  position:relative;
+
+  width:10%;
+  min-width:54px;
+
+  aspect-ratio:1;
+
+  border:
+    1px solid rgba(218,170,85,.34);
+
+  border-radius:50%;
+
+  box-shadow:
+    inset 0 0 22px rgba(218,170,85,.12),
+    0 0 22px rgba(218,170,85,.16);
+
+  animation:
+    waitingRotation 11s
+    linear infinite;
+}
+
+#waitingOrb::before,
+#waitingOrb::after{
+  content:"";
+
+  position:absolute;
+  border-radius:50%;
+}
+
+#waitingOrb::before{
+  inset:17%;
+
+  border:
+    1px solid rgba(218,170,85,.21);
+
+  border-left-color:
+    rgba(255,224,160,.86);
+}
+
+#waitingOrb::after{
+  inset:38%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255,224,160,.9),
+      rgba(218,170,85,.2) 38%,
+      transparent 72%
+    );
+
+  box-shadow:
+    0 0 17px rgba(218,170,85,.48);
+}
+
+@keyframes waitingRotation{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+/*
+  Minimal live information remains outside
+  the glass so it never obstructs the data.
+*/
+#exitBadge{
+  position:absolute;
+
+  left:50%;
+  bottom:2.3%;
+
+  transform:
+    translateX(-50%);
+
+  z-index:50;
+
+  min-width:20%;
+
+  padding:.65% 1.4%;
+
+  border:
+    1px solid rgba(218,170,85,.40);
+
+  border-radius:999px;
+
+  background:
+    rgba(0,0,0,.74);
+
+  color:#8a662d;
+
+  text-align:center;
+  white-space:nowrap;
+
+  font-size:
+    clamp(8px,.75vw,13px);
+
+  letter-spacing:.16em;
+
+  box-shadow:
+    inset 0 0 18px rgba(218,170,85,.05),
+    0 0 14px rgba(0,0,0,.8);
+}
+
+#exitBadge strong{
+  color:var(--gold-light);
+}
+
+#countdown{
+  color:var(--gold-light);
+  font-variant-numeric:
+    tabular-nums;
+}
+
+#connectionLight{
+  display:inline-block;
+
+  width:.7em;
+  height:.7em;
+
+  margin-right:.45em;
+
+  border-radius:50%;
+
+  background:#8b2d1d;
+
+  box-shadow:
+    0 0 8px rgba(139,45,29,.7);
+}
+
+body.tunnel-connected
+#connectionLight{
+  background:#45bd67;
+
+  box-shadow:
+    0 0 8px rgba(69,189,103,.8);
+}
+
+body.cargo-active
+#connectionLight{
+  background:#e8b751;
+
+  box-shadow:
+    0 0 11px rgba(232,183,81,.92);
+}
+
+#errorState{
+  position:absolute;
+  inset:0;
+
+  z-index:30;
+
+  display:none;
+  place-items:center;
+
+  padding:8%;
+
+  color:#d9aa55;
+
+  background:
+    rgba(0,0,0,.62);
+
+  text-align:center;
+  letter-spacing:.12em;
+}
+
+body.cargo-error #errorState{
+  display:grid;
+}
+
+@media(
+  max-aspect-ratio:16/9
+){
+  #exitArtwork{
+    width:100vw;
+  }
+}

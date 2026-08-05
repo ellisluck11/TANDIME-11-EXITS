@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+*.raw
+*.key
+*.pem
+*.blood
+identity/
+owner/
+cargo/
+custody/
+ledger/
+envelopes/
+runtime/
+private/
+node_modules/
